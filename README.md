@@ -52,7 +52,7 @@ NODE_ENV=development
 MONGODB_URI=mongodb://localhost:27017/portfolio
 JWT_SECRET=your-secret-key
 JWT_EXPIRE=7d
-CLIENT_URL=http://localhost:3000
+CLIENT_URL=https://localhost:3000
 ```
 
 4. **Seed the database** (optional - creates sample data)
@@ -67,10 +67,10 @@ npm run dev
 
 ## 🌐 Access
 
-- **Frontend**: http://localhost:3000
-- **Backend API**: http://localhost:5000/api
-- **Admin Dashboard**: http://localhost:3000/admin
-- **Admin Login**: http://localhost:3000/admin/login
+- **Frontend**: https://localhost:3000
+- **Backend API**: https://localhost:5000/api
+- **Admin Dashboard**: https://localhost:3000/admin
+- **Admin Login**: https://localhost:3000/admin/login
 
 ## 👤 Default Admin Credentials
 

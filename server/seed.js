@@ -114,13 +114,10 @@ async function seed() {
     console.log('Cleared existing data');
 
     // Create admin
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash('admin123', salt);
-    
     const admin = await Admin.create({
       name: 'Admin',
       email: 'admin@example.com',
-      password: hashedPassword,
+      password: 'admin123',
       role: 'admin'
     });
     console.log('Created admin:', admin.email);
@@ -139,7 +136,7 @@ async function seed() {
 
     console.log('\n✅ Seed completed successfully!');
     console.log('\n📧 Admin Login Credentials:');
-    console.log('   Email: admin@example.com');
+    console.log('   Email: tonyrayhilde@gmail.com');
     console.log('   Password: admin123');
     
     process.exit(0);

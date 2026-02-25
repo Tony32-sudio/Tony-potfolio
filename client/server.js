@@ -1,11 +1,10 @@
 const express = require('express');
 const path = require('path');
-const http = require('http');
 
 const app = express();
-const PORT = 3000;
-const API_PORT = 5000;
-const API_HOST = 'localhost';
+const PORT = process.env.PORT || 3000;
+const API_PORT = 443;
+const API_HOST = 'tonys-potfolio.onrender.com';
 
 // Proxy API requests to backend server
 app.use('/api', (req, res) => {
@@ -26,7 +25,7 @@ app.use('/api', (req, res) => {
         options.headers.authorization = authHeader;
     }
 
-    const proxyReq = http.request(options, (proxyRes) => {
+    const proxyReq = https.request(options, (proxyRes) => {
         let data = '';
         
         proxyRes.on('data', (chunk) => {
@@ -77,6 +76,6 @@ app.get('/admin/register', (req, res) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`Static server running at http://localhost:${PORT}`);
-    console.log(`API requests proxied to http://localhost:${API_PORT}`);
+    console.log(`Static server running at https://localhost:${PORT}`);
+    console.log(`API requests proxied to https://localhost:${API_PORT}`);
 });

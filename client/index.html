@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Developer Portfolio | Full-Stack Engineer</title>
-    <meta name="description" content="Full-Stack Developer Portfolio - React, Node.js, MongoDB">
+    <link rel="stylesheet" href="intro.css">
+        <meta name="description" content="Full-Stack Developer Portfolio - React, Node.js, MongoDB">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -165,10 +166,34 @@
     </style>
 </head>
 <body>
+    <!-- Intro Screen -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-background">
+            <div class="intro-orb intro-orb-1"></div>
+            <div class="intro-orb intro-orb-2"></div>
+            <div class="intro-orb intro-orb-3"></div>
+        </div>
+        <div class="intro-content">
+            <div class="intro-logo">
+                <div class="intro-logo-inner">
+                    <i class="fas fa-code"></i>
+                </div>
+            </div>
+            <h1 class="intro-name">TONY RAY HILDE</h1>
+            <p class="intro-title">Full-Stack Developer</p>
+            <div class="intro-loader">
+                <div class="intro-loader-bar">
+                    <div class="intro-loader-progress"></div>
+                </div>
+                <p class="intro-loader-text">Loading</p>
+            </div>
+        </div>
+    </div>
+
     <!-- Navigation -->
     <nav class="fixed-top">
         <div class="container nav-container">
-            <div class="logo">DevPortfolio</div>
+            <div class="logo">TONY</div>
             <div class="nav-links">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
@@ -184,7 +209,7 @@
         <div class="container">
             <div class="grid grid-2 hero-grid">
                 <div class="hero-content">
-                    <div class="hero-greeting">Hello, I'm</div>
+                    <div class="hero-greeting">Hello, I'm TONY RAY HILDE</div>
                     <h1 class="hero-title">
                         Full-Stack<br>
                         <span class="gradient-text">Developer</span>
@@ -356,8 +381,21 @@
     </div>
 
     <script>
+        // Intro Animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const introOverlay = document.getElementById('introOverlay');
+            
+            // Hide intro after 3 seconds
+            setTimeout(function() {
+                introOverlay.classList.add('hidden');
+            }, 3000);
+        });
+
         // API Base URL
-        const API_BASE = '/api';
+        const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const API_BASE = isLocal 
+  ? 'http://localhost:5000/api' 
+  : `${window.location.protocol}//${window.location.hostname}/api`;
 
         // Set current year
         document.getElementById('year').textContent = new Date().getFullYear();
@@ -554,6 +592,7 @@
             }
         }
     </script>
+    <a href="dashboard.html">dashboard</a>
 
     <style>
         /* Additional Styles */
@@ -815,5 +854,6 @@
             }
         }
     </style>
+
 </body>
 </html>
