@@ -4,12 +4,9 @@
   "description": "Full-stack Developer Portfolio with Admin Dashboard and Real-Time Chat",
   "main": "server/server.js",
   "scripts": {
-    "dev": "npm run start",
-    "server": "node server/server.js",
-    "client": "node client/server.js",
-    "seed": "node server/seed.js",
-    "install-all": "npm install",
-    "start": "node server.js"
+    "start": "node server/server.js",
+    "dev": "node server.js",
+    "seed": "node server/seed.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

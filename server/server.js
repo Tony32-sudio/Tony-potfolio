@@ -1,5 +1,5 @@
 const path = require('path');
-require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
+require('dotenv').config();
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -21,7 +21,7 @@ const server = http.createServer(app);
 // Socket.io setup
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || 'https://localhost:3000',
+    origin: process.env.CLIENT_URL || '*',
     methods: ['GET', 'POST']
   }
 });
@@ -36,7 +36,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Serve static files
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+app.use('/uploads', express.static(path.join(__dirname, 'backend/uploads')));
 
 // API Routes
 app.use('/api/auth', authRoutes);
@@ -50,19 +50,22 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'Server is running' });
 });
 
+// Serve static frontend files in production
+app.use(express.static(path.join(__dirname, 'client')));
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'client/index.html'));
+});
+
 // Socket.io connection handling
 io.on('connection', (socket) => {
   console.log('User connected:', socket.id);
 
-  // Join admin room
   socket.on('join-admin', () => {
     socket.join('admin');
     console.log('Admin joined admin room');
   });
 
-  // Handle new chat message
   socket.on('new-message', async (data) => {
-    // Emit to admin
     io.to('admin').emit('new-message-notification', {
       message: data.message,
       sender: data.name,
@@ -71,9 +74,7 @@ io.on('connection', (socket) => {
     });
   });
 
-  // Handle admin reply
   socket.on('admin-reply', (data) => {
-    // Emit to specific user
     io.to(data.socketId).emit('message-reply', {
       message: data.reply,
       timestamp: new Date()
@@ -85,13 +86,10 @@ io.on('connection', (socket) => {
   });
 });
 
-// Make io accessible to routes
 app.set('io', io);
-
-// Error middleware
 app.use(errorMiddleware);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
 server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
