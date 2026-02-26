@@ -1,22 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  --primary: #6366f1;
-  --primary-dark: #4f46e5;
-  --secondary: #a855f7;
-  --accent: #22d3ee;
-  --dark-bg: #0f0f1a;
-  --dark-card: #1a1a2e;
-  --dark-card-hover: #252542;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --border: #334155;
+  --primary: #facc15;
+  --primary-dark: #eab308;
+  --secondary: #fbbf24;
+  --accent: #fde047;
+  --dark-bg: #1f1c10;
+  --dark-card: #2a2615;
+  --dark-card-hover: #35321d;
+  --text-primary: #fef9c3;
+  --text-secondary: #d4d1b8;
+  --text-muted: #a8a48a;
+  --border: #3d3a2a;
   --success: #10b981;
   --error: #ef4444;
   --warning: #f59e0b;
-  --glass: rgba(26, 26, 46, 0.7);
-  --glass-border: rgba(99, 102, 241, 0.2);
+  --glass: rgba(42, 38, 21, 0.8);
+  --glass-border: rgba(250, 204, 21, 0.3);
 }
 
 * {
@@ -46,9 +46,9 @@ body::before {
   width: 100%;
   height: 100%;
   background: 
-    radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 40% 80%, rgba(34, 211, 238, 0.05) 0%, transparent 50%);
+    radial-gradient(circle at 20% 50%, rgba(250, 204, 21, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(253, 224, 71, 0.05) 0%, transparent 50%);
   pointer-events: none;
   z-index: -1;
 }
@@ -63,9 +63,9 @@ body::before {
 }
 
 .glass-card:hover {
-  border-color: rgba(99, 102, 241, 0.4);
+  border-color: rgba(250, 204, 21, 0.5);
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 20px 40px rgba(250, 204, 21, 0.2);
 }
 
 /* Buttons */
@@ -91,7 +91,7 @@ body::before {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 10px 30px rgba(250, 204, 21, 0.4);
 }
 
 .btn-secondary {
@@ -129,7 +129,7 @@ body::before {
 .input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.1);
 }
 
 .input::placeholder {
@@ -266,5 +266,5 @@ textarea.input {
 /* Selection */
 ::selection {
   background: var(--primary);
-  color: white;
+  color: #1f2937;
 }
